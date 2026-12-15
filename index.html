@@ -1,9 +1,148 @@
+
+
+
+  
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFC Kitchen</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  
+
+<header>
+    <h1>PFC Kitchen</h1>
+    <p>自分だけのメニューを栄養計算しよう</p>
+</header>
+
+<main>
+
+    <section class="intro">
+        <h2>Today's Menu</h2>
+        <p>食品と使用量を入力して、栄養バランスを確認しよう。</p>
+
+        <div class="images">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
+                 alt="健康的な食事">
+
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700"
+                 alt="野菜と食材">
+        </div>
+    </section>
+
+    <section class="calculator">
+
+        <h2>食品・栄養データ</h2>
+
+        <p class="description">
+            100gあたりの栄養成分と、実際に使う量を入力してください。
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>食品名</th>
+                        <th>P (g)</th>
+                        <th>F (g)</th>
+                        <th>C (g)</th>
+                        <th>使用量 (g)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="foodList">
+
+                    <tr class="food-row">
+                        <td><input class="food-name" value="鶏むね肉"></td>
+                        <td><input class="protein" type="number" value="23.3" step="0.1" min="0"></td>
+                        <td><input class="fat" type="number" value="1.9" step="0.1" min="0"></td>
+                        <td><input class="carb" type="number" value="0.1" step="0.1" min="0"></td>
+                        <td><input class="amount" type="number" value="150" min="0"></td>
+                    </tr>
+
+                    <tr class="food-row">
+                        <td><input class="food-name" value="白米"></td>
+                        <td><input class="protein" type="number" value="2.5" step="0.1" min="0"></td>
+                        <td><input class="fat" type="number" value="0.3" step="0.1" min="0"></td>
+                        <td><input class="carb" type="number" value="37.1" step="0.1" min="0"></td>
+                        <td><input class="amount" type="number" value="200" min="0"></td>
+                    </tr>
+
+                    <tr class="food-row">
+                        <td><input class="food-name" value="ブロッコリー"></td>
+                        <td><input class="protein" type="number" value="5.4" step="0.1" min="0"></td>
+                        <td><input class="fat" type="number" value="0.6" step="0.1" min="0"></td>
+                        <td><input class="carb" type="number" value="6.6" step="0.1" min="0"></td>
+                        <td><input class="amount" type="number" value="80" min="0"></td>
+                    </tr>
+
+                    <tr class="food-row">
+                        <td><input class="food-name" value="卵"></td>
+                        <td><input class="protein" type="number" value="12.2" step="0.1" min="0"></td>
+                        <td><input class="fat" type="number" value="10.2" step="0.1" min="0"></td>
+                        <td><input class="carb" type="number" value="0.4" step="0.1" min="0"></td>
+                        <td><input class="amount" type="number" value="50" min="0"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="buttons">
+            <button onclick="addFood()">＋ 食品を追加</button>
+            <button class="calculate" onclick="calculatePFC()">
+                PFCを計算する
+            </button>
+        </div>
+
+    </section>
+
+    <section class="result">
+
+        <h2>Calculation Result</h2>
+
+        <p>あなたのメニューの栄養成分</p>
+
+        <div class="result-grid">
+
+            <div class="result-card protein-card">
+                <p>PROTEIN</p>
+                <h3 id="totalP">0.0 g</h3>
+            </div>
+
+            <div class="result-card fat-card">
+                <p>FAT</p>
+                <h3 id="totalF">0.0 g</h3>
+            </div>
+
+            <div class="result-card carb-card">
+                <p>CARBOHYDRATE</p>
+                <h3 id="totalC">0.0 g</h3>
+            </div>
+
+            <div class="result-card calorie-card">
+                <p>CALORIES</p>
+                <h3 id="totalKcal">0 kcal</h3>
+            </div>
+
+        </div>
+
+        <p id="comment">
+            食品を入力して計算ボタンを押してください。
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 PFC Kitchen</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
+</html>
