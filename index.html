@@ -1,8 +1,257 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="筋トレ・ボディメイク向け栄養管理アプリ NUTRACK">
+  <title>NUTRACK | Nutrition Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
 </head>
-  <body>
-    
-  </body>
+
+<body>
+
+  <aside class="sidebar">
+    <h1 class="logo">NUTRACK<span>+</span></h1>
+    <p class="logo-sub">NUTRITION TRACKER</p>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-btn" data-page="food">＋ 食事記録</button>
+      <button class="nav-btn" data-page="history">▤ 食事履歴</button>
+      <button class="nav-btn" data-page="analysis">◷ 栄養分析</button>
+      <button class="nav-btn" data-page="recipes">♨ レシピ提案</button>
+      <button class="nav-btn" data-page="settings">⚙ 目標設定</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>BUILD YOUR BODY.</p>
+      <small>Version 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL NUTRITION</p>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="today" id="today"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+      <div class="welcome">
+        <div>
+          <p>WELCOME TO NUTRACK</p>
+          <h2>今日の食事を、<br>もっとスマートに。</h2>
+          <span>毎日の栄養管理から理想の身体づくりへ。</span>
+        </div>
+        <div class="welcome-icon">✦</div>
+      </div>
+
+      <div class="section-heading">
+        <h3>Today's Overview</h3>
+        <span>今日の栄養状況</span>
+      </div>
+
+      <div class="calorie-card">
+        <div>
+          <p class="card-label">TOTAL CALORIES</p>
+          <div class="calorie-number">
+            <strong id="totalCalories">0</strong>
+            <span>kcal</span>
+          </div>
+          <p class="muted">
+            目標 <span id="targetCalories">2200</span> kcal
+          </p>
+        </div>
+
+        <div class="calorie-circle" id="calorieCircle">
+          <div>
+            <strong id="caloriePercent">0%</strong>
+            <small>達成率</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h3>MACRONUTRIENTS</h3>
+        <span>三大栄養素</span>
+      </div>
+
+      <div class="macro-grid">
+
+        <div class="macro-card protein">
+          <span>PROTEIN</span>
+          <h3><strong id="totalProtein">0</strong> g</h3>
+          <div class="progress">
+            <div id="proteinBar"></div>
+          </div>
+          <small>目標 <span id="targetProtein">130</span>g</small>
+        </div>
+
+        <div class="macro-card fat">
+          <span>FAT</span>
+          <h3><strong id="totalFat">0</strong> g</h3>
+          <div class="progress">
+            <div id="fatBar"></div>
+          </div>
+          <small>目標 <span id="targetFat">60</span>g</small>
+        </div>
+
+        <div class="macro-card carbs">
+          <span>CARBS</span>
+          <h3><strong id="totalCarbs">0</strong> g</h3>
+          <div class="progress">
+            <div id="carbsBar"></div>
+          </div>
+          <small>目標 <span id="targetCarbs">280</span>g</small>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <h3>Today's Meals</h3>
+        <button class="text-button" data-goto="food">＋ 食事を追加</button>
+      </div>
+
+      <div id="mealSummary" class="meal-list"></div>
+
+    </section>
+
+    <!-- FOOD -->
+    <section id="food" class="page">
+
+      <div class="section-heading">
+        <h3>Food Registration</h3>
+        <span>食品を検索して食事を記録</span>
+      </div>
+
+      <div class="panel">
+        <label for="mealType">食事区分</label>
+        <select id="mealType">
+          <option value="朝食">朝食</option>
+          <option value="昼食">昼食</option>
+          <option value="夕食">夕食</option>
+          <option value="間食">間食</option>
+        </select>
+
+        <label for="foodSearch">食品名を検索</label>
+        <input
+          type="text"
+          id="foodSearch"
+          placeholder="例：鶏むね肉、卵、ご飯..."
+        >
+
+        <div id="searchResults" class="search-results"></div>
+
+        <div id="selectedFood" class="selected-food hidden">
+          <h3 id="selectedName"></h3>
+          <p id="selectedNutrition"></p>
+
+          <label for="foodAmount">摂取量（g）</label>
+          <input type="number" id="foodAmount" value="100" min="1">
+
+          <button id="addFoodBtn" class="primary-button">
+            食事に追加する
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page">
+
+      <div class="section-heading">
+        <h3>Meal History</h3>
+        <span>食事記録の履歴</span>
+      </div>
+
+      <div class="panel">
+        <label for="historyDate">日付を選択</label>
+        <input type="date" id="historyDate">
+        <div id="historyContent"></div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section id="analysis" class="page">
+
+      <div class="section-heading">
+        <h3>Nutrition Analysis</h3>
+        <span>栄養摂取の推移</span>
+      </div>
+
+      <div class="panel">
+        <h3>直近7日間のカロリー</h3>
+        <canvas id="calorieChart"></canvas>
+      </div>
+
+      <div class="panel">
+        <h3>今日のPFCエネルギー比率</h3>
+        <canvas id="macroChart"></canvas>
+      </div>
+
+    </section>
+
+    <!-- RECIPES -->
+    <section id="recipes" class="page">
+
+      <div class="section-heading">
+        <h3>Recipe Discovery</h3>
+        <span>栄養バランスを考えた料理</span>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="protein">高タンパク</button>
+        <button class="filter-btn" data-filter="lowfat">低脂質</button>
+        <button class="filter-btn" data-filter="carbs">炭水化物多め</button>
+      </div>
+
+      <div id="recipeList" class="recipe-grid"></div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page">
+
+      <div class="section-heading">
+        <h3>Nutrition Goals</h3>
+        <span>目標栄養素の設定</span>
+      </div>
+
+      <div class="panel settings-panel">
+
+        <label for="calorieGoal">目標カロリー（kcal）</label>
+        <input type="number" id="calorieGoal" min="1">
+
+        <label for="proteinGoal">タンパク質（g）</label>
+        <input type="number" id="proteinGoal" min="0">
+
+        <label for="fatGoal">脂質（g）</label>
+        <input type="number" id="fatGoal" min="0">
+
+        <label for="carbsGoal">炭水化物（g）</label>
+        <input type="number" id="carbsGoal" min="0">
+
+        <button id="saveGoalsBtn" class="primary-button">
+          目標を保存する
+        </button>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>NUTRACK © 2026 — BUILD YOUR BODY.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
