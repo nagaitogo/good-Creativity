@@ -11,20 +11,29 @@
 <body>
     <h1>PFCバランス計算</h1>
     <P></P>
-    
-    <p>タンパク質（Ｐ）、脂質（Ｆ）、炭水化物（Ｃ）を入力してください。</p>
-    <h2>PFC数値の入力</h2>
-    <p>タンパク質(g)</p>
-    (P)<input type="text" id="pro1">+<input type="text" id="pro2">+<input type="text" id="pro3">+<input type="text" id="pro4">
+    <div id="foodArea">
 
-    <p>脂質(g)</p>
-    (F)<input type="text" id="fat">+<input type="text" id="fat2">+<input type="text" id="fat3">+<input type="text" id="fat4">
+        <div>
+            <h3>食品1</h3>
 
-    <p>炭水化物(g)</p>
-    (C)<input type="text" id="carb">+<input type="text" id="carb2">+<input type="text" id="carb3">+<input type="text" id="carb4">
+            <p>タンパク質（g）</p>
+            <input type="number" id="p1" min="0">
 
-    <br><br>
+            <p>脂質（g）</p>
+            <input type="number" id="f1" min="0">
 
-    <input type="button" value="計算ボタン" onclick="pfc1();">
+            <p>炭水化物（g）</p>
+            <input type="number" id="c1" min="0">
+        </div>
+
+    </div>
+
+    <br>
+
+    <button onclick="addFood()">食品を追加</button>
+
+    <button onclick="calculatePFC()">計算する</button>
+
+   
 </body>
 </html>
